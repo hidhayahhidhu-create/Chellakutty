@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 💗</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ❤️ Hearts & ✨ Glitter */
+    .hearts span {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) scale(0.8);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      z-index: 2;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #fff;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: #fff;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.6);
+      }
+      70% {
+        box-shadow: 0 0 0 15px rgba(255, 77, 109, 0);
+      }
+    }
+
+    #no {
+      background: #fff;
+      position: absolute;
+    }
+
+    #result {
+      display: none;
+    }
+
+    .glow {
+      font-size: 28px;
+      color: #fff;
+      text-shadow:
+        0 0 10px #ff69b4,
+        0 0 25px #ff1493;
+    }
+
+    .gif {
+      width: 220px;
+      margin-top: 15px;
+    }
+
+    #envelopeBtn {
+      background: #fff;
+      margin-top: 20px;
+    }
+
+    #letterBox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .letter {
+      background: #fff;
+      padding: 20px;
+      width: 90%;
+      max-width: 360px;
+      border-radius: 18px;
+      font-family: 'Pacifico', cursive;
+      position: relative;
+      text-align: center;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .red {
+      color: red;
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .propose {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #ff4d6d;
+    }
+
+    .screenshot {
+      margin-top: 10px;
+      color: #ff4d6d;
+      font-size: 14px;
+    }
+
+    .musicBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff4d6d;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts"></div>
+
+  <div class="container">
+    <h1>💗 Oiii Chellakuttyy, WILL YOU BE MY VALENTINE? 😘</h1>
+
+    <button id="yes">YES 💘</button>
+    <button id="no">NO 😜</button>
+
+    <div id="result">
+      <div class="glow">I KNEW YOU LOVE ME 💃✨</div>
+
+      <img
+        class="gif"
+        src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+      >
+
+      <br>
+
+      <button id="envelopeBtn">
+        💌 ENNAKU EN UNNA RMBA PUDIKUM THERIYUMA 🫣
+      </button>
+    </div>
+  </div>
+
+  <div id="letterBox">
+    <div class="letter">
+      <div class="close" onclick="closeLetter()">❌</div>
+
+      Na chinna vayasula irundhu enguna pasam anbu akkara ellamea
+      unta irundhu dha kedachuchu, and I knew adhu unnala mattum dha
+      kudukka mudiyum…
+      <br><br>
+
+      <div class="red">I LOVE YOU SREEJITH ❤️</div>
+      <div class="propose">😘 HAPPY PROPOSE DAY MY LOVE 💕</div>
+
+      <div class="screenshot">
+        📸 Take a screenshot for memory 💗
+      </div>
+    </div>
+  </div>
+
+  <button class="musicBtn" onclick="playMusic()">🎶 Play Song</button>
+  <audio id="bgm" src="bgm.mp3"></audio>
+
+  <script>
+    /* NO button escape */
+    const noBtn = document.getElementById("no");
+
+    function moveNo() {
+      noBtn.style.left = Math.random() * 80 + "%";
+      noBtn.style.top  = Math.random() * 80 + "%";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    /* YES click */
+    document.getElementById("yes").onclick = function () {
+      document.getElementById("result").style.display = "block";
+    };
+
+    /* Envelope */
+    document.getElementById("envelopeBtn").onclick = function () {
+      document.getElementById("letterBox").style.display = "flex";
+    };
+
+    function closeLetter() {
+      document.getElementById("letterBox").style.display = "none";
+    }
+
+    /* Music */
+    function playMusic() {
+      document.getElementById("bgm").play();
+    }
+
+    /* Hearts & glitter on load */
+    const heartsBox = document.querySelector(".hearts");
+    const icons = ["💗", "💖", "✨"];
+
+    for (let i = 0; i < 35; i++) {
+      const span = document.createElement("span");
+      span.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.animationDuration = 4 + Math.random() * 6 + "s";
+      span.style.fontSize = 18 + Math.random() * 14 + "px";
+      heartsBox.appendChild(span);
+    }
+  </script>
+
+</body>
+</html>
